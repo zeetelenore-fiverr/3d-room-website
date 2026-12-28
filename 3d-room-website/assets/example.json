@@ -1,0 +1,16 @@
+{
+  "title": "Sunroom: design a room by typing",
+  "description": "Type a sentence and walk into the room. Real 3D furniture, real light, free in your browser.",
+  "brand": "Sunroom",
+  "headline": "Say it. See the room.",
+  "placeholder": "A cosy reading room with a green armchair",
+  "accent": "#ffc83d",
+  "start": "Warm mid-century living room at sunset",
+  "examples": ["Warm mid-century living room at sunset", "Dark green dining room at night", "Calm white bedroom, morning sun", "Reading room with a green velvet chair"],
+  "chapters": [
+    { "title": "The sun moves when you scroll.", "text": "The light is worked out from the shape of the window, so every shadow lands where it would at home." },
+    { "title": "That is real fabric.", "text": "Corduroy, velvet, teddy and leather, photographed up close. The wood and the plaster are photographs too." },
+    { "title": "Now make it yours.", "text": "Drag any piece. Swap a colour. Hang a Monet." }
+  ],
+  "rooms": { "title": "Four sentences, four rooms", "text": "Pick one to walk in, then change it.", "gallery": ["Warm mid-century living room", "Moody dining room with a chandelier", "Calm bright bedroom", "Classic reading room"] }
+}

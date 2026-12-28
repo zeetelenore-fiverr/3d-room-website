@@ -1,0 +1,17 @@
+{
+  "title": "Oak & Linen: see it in your room first",
+  "description": "A small furniture shop where you can try the look in 3D before you visit.",
+  "brand": "Oak & Linen",
+  "headline": "Try it at home. From here.",
+  "placeholder": "A calm bedroom with a blue linen bed",
+  "accent": "#a9d3b4",
+  "start": "Calm white bedroom, morning sun",
+  "examples": ["Calm white bedroom, morning sun", "Classic living room in the evening", "Loft dining room at night"],
+  "chapters": [
+    { "title": "Watch it in daylight.", "text": "Scroll from breakfast to sunset and see how the colours change." },
+    { "title": "Pick the fabric.", "text": "Every fabric here is a close-up photograph, so you can see the weave." },
+    { "title": "Move things around.", "text": "Open the designer and drag the furniture until it feels right." }
+  ],
+  "rooms": { "title": "Start from one of these", "text": "Each one opens in 3D.", "gallery": ["Calm bright bedroom", "Classic living room", "Loft dining room", "Mid-century reading room"] },
+  "contact": { "title": "Come and sit on it.", "button": "Email the shop", "link": "mailto:hello@example.com" }
+}

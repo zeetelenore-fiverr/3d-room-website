@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>@@title@@</title><meta name="description" content="@@description@@">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191714'/%3E%3Cpath d='M8 26V6h16v20z' fill='%23ffc83d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><style>:root{--sun:@@accent@@}</style></head><body>
+<canvas id="room" aria-label="A 3D room you can change"></canvas><div id="load" role="status"><picture><source media="(max-width:860px)" srcset="photos/@@poster_m@@.webp"><img src="photos/@@poster@@.webp" alt=""></picture><span>Loading the real 3D room</span></div><div id="shade" aria-hidden="true"></div>
+
+<header id="top"><a href="#start" class="logo">@@brand@@</a><button class="solid" data-open>Open the designer</button></header>
+<main>
+<section id="start" class="scene"><div class="say"><h1>@@headline@@</h1>
+<form class="ask" data-ask><label class="vh" for="q">Describe your room</label><input id="q" name="q" autocomplete="off" maxlength="900" placeholder="@@placeholder@@"><button class="sun">Design it</button></form>
+<div class="chips" id="chips"></div><p class="made" data-made aria-live="polite"></p></div></section>
+<section id="light" class="scene tall"><div class="say"><h2>@@c1.title@@</h2><p>@@c1.text@@</p></div></section>
+<section id="cloth" class="scene tall"><div class="say"><h2>@@c2.title@@</h2><p>@@c2.text@@</p></div></section>
+<section id="move" class="scene tall"><div class="say"><h2>@@c3.title@@</h2><p>@@c3.text@@</p><button class="sun" data-open>Open the designer</button></div></section>
+<section id="rooms" class="solidpage"><h2>@@rooms.title@@</h2><p class="lead">@@rooms.text@@</p><div class="grid" id="grid"></div>
+<footer><div>@@contact@@<h3>Everything here is free to use</h3><p>Furniture and textures: <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> (CC0). Velvet chair: Wayfair (CC0). Velvet sofa: Wayfair, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, made smaller and recoloured. Paintings: <a href="https://www.artic.edu" rel="noopener">Art Institute of Chicago</a>, public domain. 3D engine: three.js.</p></div><button class="solid" data-open>Open the designer</button></footer></section>
+</main>
+<div id="app" hidden role="region" aria-label="Room designer">
+<div class="bar"><button class="ic" data-close>Close</button><form class="ask" data-ask><label class="vh" for="q2">Describe your room</label><input id="q2" name="q" autocomplete="off" maxlength="6000" placeholder="Describe a new room"><button class="sun">Design it</button></form><div class="acts"><button class="ic" data-claude>Ask Claude</button><button class="ic" data-undo>Undo</button><button class="ic" data-redo>Redo</button><button class="ic" data-share>Copy link</button><button class="solid" data-photo>Save photo</button></div></div>
+<aside id="tray"><nav id="cats" aria-label="Kinds of furniture"></nav><div id="list"></div></aside>
+<div id="pick" hidden><div class="ph"><b></b><button class="ic" data-un aria-label="Close this panel">Done</button></div><div class="body"></div></div>
+<div class="time"><label for="t">Time of day</label><input id="t" type="range" min="0" max="1" step=".005"><output id="tn"></output></div>
+<p id="toast" role="status"></p><div id="ring" hidden></div></div>
+<script>window.SITE=@@json@@</script><script src="site.js"></script></body></html>
