@@ -23,7 +23,7 @@ No Claude? Edit `site.json` yourself and run `python scripts/build_site.py site.
 
 ## Put it online
 
-- **Cloudflare:** drop your zip on [cloudflare.com/drop](https://www.cloudflare.com/drop/). Claim it with a free account within 60 minutes to keep it.
+- **Cloudflare Pages:** make a free Cloudflare account, open Workers & Pages, choose **Drag and drop your files**, and give it the zip. [Cloudflare's guide](https://developers.cloudflare.com/pages/get-started/direct-upload/) shows the buttons. The site has 244 files, all under 1 MB, so it fits the limits there. Cloudflare Drop (the page without an account) did not work in our test on 28 December: the site is too big for it.
 - **AWS:** the AWS Free plan lasts up to 6 months or until your credits run out. After that the site goes offline unless you upgrade.
 
 ## Is there AI inside the page?

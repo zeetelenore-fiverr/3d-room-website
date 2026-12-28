@@ -44,4 +44,4 @@ Every room sentence needs a room: living room, bedroom, dining room or reading r
 - **Change the furniture:** open `index.html`, press "Open the designer". "Copy link" saves a room as a link.
 - **A smarter design for one room:** in the designer, type a wish and press "Ask Claude". It copies a prompt. Paste it into Claude, then paste the answer back into the box.
 - **Real AI inside the page:** the project on GitHub has `functions/api/design.js` for Cloudflare Pages with Workers AI. That is a developer step.
-- **Put it online:** drop the zip on cloudflare.com/drop, then claim it with a free account within 60 minutes to keep it.
+- **Put it online:** make a free Cloudflare account, open Workers & Pages, choose "Drag and drop your files" and give it the zip. Do not send people to Cloudflare Drop: this site is too big for it.
