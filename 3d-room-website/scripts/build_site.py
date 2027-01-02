@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build a 3D room designer website from site.json.  Usage: python build_site.py site.json OUTPUT_FOLDER"""
-import html, json, re, sys, zipfile
+import base64, html, json, re, shutil, sys, zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
@@ -59,13 +59,13 @@ def main():
     out["accent"] = accent
     out["json"] = json.dumps({"start": start, "examples": ex, "gallery": gal, "scene": d.get("scene", "")}).replace("<", "\\u003c")
     solo = "--html-only" in a
-    pack = None if solo else zipfile.ZipFile(HERE / "assets/site.zip")
-    page = Path(a[3]).read_text(encoding="utf-8") if solo else pack.read("template.html").decode("utf-8")
+    page = (Path(a[3]) if solo else HERE / "assets/template.html").read_text(encoding="utf-8")
     page = re.sub(r"@@([\w.]+)@@", lambda m: out[m[1]], page)
     if solo: Path(a[1]).write_text(page, encoding="utf-8", newline="\n"); print("index.html ready"); return
     dest = Path(a[1])
     if dest.exists() and any(dest.iterdir()) and not (dest / "site.js").exists(): sys.exit(f"{dest} already has other files in it. Choose a new folder name.")
-    dest.mkdir(parents=True, exist_ok=True); pack.extractall(dest); (dest / "template.html").unlink()
+    shutil.copytree(HERE / "assets/site", dest, dirs_exist_ok=True); (dest / "photos").mkdir(exist_ok=True)
+    for name, data in json.loads((HERE / "assets/photos.json").read_text(encoding="utf-8")).items(): (dest / "photos" / name).write_bytes(base64.b64decode(data))
     (dest / "index.html").write_text(page, encoding="utf-8", newline="\n")
     z = dest.parent / (dest.name + ".zip")
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as f:

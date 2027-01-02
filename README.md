@@ -9,7 +9,7 @@ It is real 3D in the browser, with photographed fabric and wood. No video, no pa
 ## Make your own
 
 1. Download **3d-room-website.zip** from this page. Do not unzip it.
-2. In Claude, open **Customize > Skills**, add a skill, and upload the zip. Code execution must be on in **Settings > Capabilities**.
+2. In Claude, open **Plugins**, click **Add**, then **Upload plugin**, and choose the zip. (If you see **Customize** instead, open **Customize > Skills** and upload it there.) **Create and edit files** must be on in **Settings > Capabilities**.
 3. Start a new chat and type something like:
 
    > Use the 3d-room-website skill. Make a 3D website for my furniture shop, Oak & Linen. Start with a calm white bedroom in the morning. Use a soft green for the buttons. The contact button emails hello@example.com. Do not invent prices or reviews.

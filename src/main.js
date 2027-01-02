@@ -26,7 +26,7 @@ function start() {
   }
   async function design(text) {
     text = text.trim(); if (!text || busy) return; busy = true; $$('[data-ask] .sun').forEach(b => { b.disabled = true; b.textContent = 'Designing' }); seed++
-    let b = null, by = ''; const m = text.match(/\{[\s\S]*\}/); if (m) try { const j = JSON.parse(m[0]); if (validBrief(j)) { b = j; by = 'Design pasted from Claude' } } catch { }
+    let b = null, by = ''; const m = text.replace(/[\u201c\u201d\u201e\u201f]/g, '"').replace(/"\s+#/g, '"#').match(/\{[\s\S]*\}/); if (m) try { const j = JSON.parse(m[0]); if (validBrief(j)) { b = j; by = 'Design pasted from Claude' } } catch { }
     if (!b) { b = await ai(text); if (b) by = 'Designed by AI' } if (!b) b = readBrief(text, seed)
     const d = furnish(b, seed), note = [by, TYPES[b.type], b.guess ? '' : STYLES[b.style].name].filter(Boolean).join(', ') + (b.guess && !by ? `. No style in your words, so I chose ${STYLES[b.style].name.toLowerCase()}.` : '')
     choose(null); await set(d); baseDoc = clean(R.doc); $('[data-made]').textContent = note; if (app) say(note); busy = false; $$('[data-ask] .sun').forEach(b => { b.disabled = false; b.textContent = 'Design it' })
